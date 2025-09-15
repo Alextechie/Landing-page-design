@@ -51,5 +51,17 @@ const pricingTiers = [
 ];
 
 export const Pricing = () => {
-  return null;
+  return <section>
+    <div className="container">
+      <div className="flex flex-col items-center justify-center">
+        <div className="header text-2xl md:text-4xl">Pricing</div>
+        <p className="tracking-tight text-xl text-center mt-6">Free forever. Upgrade for unlimited tasks, better security and exclusive features</p>
+
+        {/** Pricing cards */}
+        <div className="mt-12">
+
+        </div>
+      </div>
+    </div>
+  </section>;
 };
