@@ -7,6 +7,7 @@ import avatar6 from "@/assets/avatar-6.png";
 import avatar7 from "@/assets/avatar-7.png";
 import avatar8 from "@/assets/avatar-8.png";
 import avatar9 from "@/assets/avatar-9.png";
+import Image from "next/image";
 
 const testimonials = [
   {
@@ -66,5 +67,34 @@ const testimonials = [
 ];
 
 export const Testimonials = () => {
-  return null;
+  return (
+    <section className="py-10">
+      <div className="container">
+        <div className="section-head">
+          <div className="text-center">Version 2.0 is here</div>
+          <h3 className="section-heading mt-6">What our users say</h3>
+          <p className="section-description mt-6">From intuitive design to powerful features, our app has become
+            an essential tool for users around the world.
+          </p>
+        </div>
+
+
+        {/** TESTIMONIALS */}
+        <div>
+          {testimonials.map(({ text, imageSrc, name, username }, index) => (
+            <div key={index} className="p-10 border border-white/50 rounded-3xl shadow-lg">
+              <span className="tracking-tighter">{text}</span>
+              <div className="relative flex gap-4 mt-4 items-center md:grid grid-cols-2">
+                <Image src={imageSrc} alt="profile picture" width={20} height={20} className="w-8 h-8"/>
+                <div className="flex flex-col gap-1">
+                  <p className="tracking-tight">{name}</p>
+                  <p className="tracking-tight">{username}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };

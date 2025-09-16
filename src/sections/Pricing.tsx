@@ -1,3 +1,6 @@
+import CheckIcon from "@/assets/check.svg";
+import clsx from "clsx";
+
 const pricingTiers = [
   {
     title: "Free",
@@ -51,16 +54,39 @@ const pricingTiers = [
 ];
 
 export const Pricing = () => {
-  return <section>
+  return <section className="py-24">
     <div className="container">
-      <div className="flex flex-col items-center justify-center">
-        <div className="header text-2xl md:text-4xl">Pricing</div>
-        <p className="tracking-tight text-xl text-center mt-6">Free forever. Upgrade for unlimited tasks, better security and exclusive features</p>
+      <div className="section-head">
+        <h2 className={`section-heading`}>Pricing</h2>
+        <p className="section-description">Free forever. Upgrade for unlimited tasks, better security and exclusive features</p>
+      </div>
 
-        {/** Pricing cards */}
-        <div className="mt-12">
+      {/** Pricing cards */}
+      <div className="flex flex-col gap-6 items-center mt-10 lg:flex-row lg:items-end lg:justify-center">
+        {pricingTiers && pricingTiers.map(({ title, monthlyPrice, buttonText, popular, inverse, features }, index) => (
+          <div key={index} className={clsx(`p-10 border ${inverse && 'bg-black border-black text-white'} rounded-3xl shadow-[0_7px_14px_#EAEAEA]`)}>
+            <div className="flex justify-between">
+              <h3 className={clsx(`text-lg font-bold text-black/50 ${inverse === true && 'text-white/50'}`)}>{title}</h3>
+              {popular && (
+                <div className="inline-flex font-medium text-sm px-4 py-1.5 rounded-xl border border-white/20 bg-[linear-gradient(to_right,#DD7DDF,#E1CD86,#BBCB92,#71C2EF,#3BFFFF,#DD7DDF)] text-transparent bg-clip-text">Popular</div>
+              )}
+            </div>
 
-        </div>
+            <div className="flex items-baseline gap-1 mt-[30px]">
+              <span className="text-xl font-bold tracking-tighter leading-none">${monthlyPrice}</span>
+              <span className={clsx("tracking-tight font-bold text-black/50", inverse && "text-white/50")}>/month</span>
+            </div>
+            <button className={clsx("btn btn-primary w-full mt-[30px]", inverse && "bg-white text-black")}>{buttonText}</button>
+            <ul className="flex flex-col gap-5 mt-8">
+              {features.map((feature, index) => (
+                <li key={index} className="text-sm flex items-center gap-4">
+                  <CheckIcon className="h-6 w-6" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>;
