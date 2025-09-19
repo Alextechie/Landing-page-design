@@ -1,3 +1,5 @@
+'use client';
+
 import avatar1 from "@/assets/avatar-1.png";
 import avatar2 from "@/assets/avatar-2.png";
 import avatar3 from "@/assets/avatar-3.png";
@@ -7,7 +9,10 @@ import avatar6 from "@/assets/avatar-6.png";
 import avatar7 from "@/assets/avatar-7.png";
 import avatar8 from "@/assets/avatar-8.png";
 import avatar9 from "@/assets/avatar-9.png";
+import clsx from "clsx";
 import Image from "next/image";
+import { motion } from "framer-motion";
+import React, { useRef } from "react";
 
 const testimonials = [
   {
@@ -66,34 +71,68 @@ const testimonials = [
   },
 ];
 
+const firstCol = testimonials.slice(0, 3);
+const secondCol = testimonials.slice(3, 6);
+const thrirdCol = testimonials.slice(6, 9);
+
+
+const TestimonialsCol = (props: { testimonials: typeof testimonials, className?: string, duration: number }) => (  
+  <div className={props.className}>
+    <motion.div
+      className={"py-10 flex flex-col items-center gap-6"}
+      animate={{
+        translateY: '-50%'
+      }}
+
+      transition={{
+        duration: props.duration || 10,
+        repeat: Infinity,
+        ease: 'linear',
+        repeatType: 'loop'
+      }}
+    >
+      {[...new Array(2)].fill(0).map((_, index) => (
+        <React.Fragment key={index}>
+          {props.testimonials.map(({ text, imageSrc, name, username }, index) => (
+            <div key={index} className="p-10 border border-t-transparent rounded-3xl shadow-lg">
+              <span className="tracking-tighter">{text}</span>
+              <div className="flex gap-2 mt-4 items-center">
+                <Image src={imageSrc} alt="profile picture" width={40} height={40} className="rounded-full" />
+                <div className="flex flex-col gap-1">
+                  <p className="font-medium tracking-tight leading-5">{name}</p>
+                  <p className="tracking-tight leading-5">{username}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </React.Fragment>
+      ))}
+    </motion.div>
+  </div>
+
+)
+
 export const Testimonials = () => {
   return (
-    <section className="py-10">
+    <section className="py-0 bg-white">
       <div className="container">
-        <div className="section-head">
-          <div className="text-center">Version 2.0 is here</div>
-          <h3 className="section-heading mt-6">What our users say</h3>
-          <p className="section-description mt-6">From intuitive design to powerful features, our app has become
+        <div className="section-head flex flex-col justify-center items-center">
+          <div className="tag mt-2">Testimonials</div>
+          <h3 className="section-heading mt-5">What our users say</h3>
+          <p className="section-description mt-5">From intuitive design to powerful features, our app has become
             an essential tool for users around the world.
           </p>
         </div>
 
 
         {/** TESTIMONIALS */}
-        <div>
-          {testimonials.map(({ text, imageSrc, name, username }, index) => (
-            <div key={index} className="p-10 border border-white/50 rounded-3xl shadow-lg">
-              <span className="tracking-tighter">{text}</span>
-              <div className="relative flex gap-4 mt-4 items-center md:grid grid-cols-2">
-                <Image src={imageSrc} alt="profile picture" width={20} height={20} className="w-8 h-8"/>
-                <div className="flex flex-col gap-1">
-                  <p className="tracking-tight">{name}</p>
-                  <p className="tracking-tight">{username}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div
+          className="flex justify-center gap-6 mt-10 pt-10  [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[738px] overflow-hidden">
+          <TestimonialsCol testimonials={firstCol} duration={15}/>
+          <TestimonialsCol testimonials={secondCol} className="hidden md:flex"  duration={19}/>
+          <TestimonialsCol testimonials={thrirdCol} className="hidden lg:flex" duration={17}/>
         </div>
+
       </div>
     </section>
   );

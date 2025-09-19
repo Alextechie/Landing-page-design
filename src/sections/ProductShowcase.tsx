@@ -1,11 +1,24 @@
+"use client"
+
 import Image from "next/image";
 import productShowcase from "@/assets/product-image.png"
 import pyramidImage from "@/assets/pyramid.png";
-import tubeImage from "@/assets/tube.png"
+import tubeImage from "@/assets/tube.png";
+import {motion, useScroll, useTransform} from "framer-motion";
+import { useRef } from "react";
 
 export const ProductShowcase = () => {
+  const showcaseRef = useRef(null);
+
+  const {scrollYProgress} = useScroll({
+    target: showcaseRef,
+    offset: ['start end', 'end start']
+  });
+
+  const translateY = useTransform(scrollYProgress, [0, 1], [150, -150]);
+
   return (
-    <section className="bg-gradient from-[#FFFFFF] to-[#D2DCFF] py-24 overflow-x-hidden">
+    <section ref={showcaseRef} className="bg-gradient from-[#FFFFFF] to-[#D2DCFF] py-24 overflow-x-hidden">
       <div className="container">
         <div className="max-w-[540px] mx-auto">
           <div className="flex justify-center">
@@ -22,19 +35,25 @@ export const ProductShowcase = () => {
             alt="Product showcase"
             className=""
           />
-          <Image 
-            src={pyramidImage}
+          <motion.img 
+            src={pyramidImage.src}
             height={262}
             width={262}
             alt="Pyramid image"
             className="hidden md:block md:absolute -top-32 -right-36"
+            style={{
+              translateY: translateY
+            }}
           />
-          <Image  
-            src={tubeImage}
+          <motion.img  
+            src={tubeImage.src}
             width={248}
             height={248}
             alt="Tube image"
             className="hidden md:block md:absolute bottom-24 -left-36"
+            style={{
+              translateY: translateY
+            }}
           />
         </div>
       </div>
